@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SmartJunction · Kavşak yoğunluk paneli</title>
+  <link rel="stylesheet" href="panel.css">
+  <script src="panel-ui.js" defer></script>
+  <script src="analysis-stream.js" defer></script>
+  <script src="live.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand"><span class="signal" aria-hidden="true"><i></i><i></i><i></i></span>SmartJunction</div>
+    </div>
+  </header>
+  <main>
+    <div class="page-heading">
+      <div>
+        <h1>Kavşak yoğunluk paneli</h1>
+        <p>MOBESE kamera kaydı · İnce ayarlı YOLO</p>
+      </div>
+      <span class="recording"><i aria-hidden="true"></i>Video analizi · 3 kare/sn</span>
+    </div>
+    <section aria-label="Video analizi">
+      <form id="upload-form" class="card upload-form">
+        <label class="upload-field" for="upload-file">
+          <span>Kavşak videosu</span>
+          <input type="file" id="upload-file" accept="video/*,.mp4,.mov,.avi,.mkv,.webm" required>
+        </label>
+        <label class="upload-field" for="upload-region">
+          <span>Sayım bölgesi</span>
+          <select id="upload-region">
+            <option value="full">Tüm görüntü</option>
+            <option value="demo">Sağ alt köşe hariç</option>
+          </select>
+        </label>
+        <div class="upload-actions">
+          <button class="action-primary" id="upload-start" type="submit">Analiz et</button>
+          <button class="action-secondary" id="upload-stop" type="button" hidden>Durdur</button>
+        </div>
+        <div class="upload-status">
+          <span id="upload-phase" role="status"></span>
+          <progress id="upload-progress" aria-label="Video analizinin ilerlemesi" hidden></progress>
+          <span id="upload-progress-text" class="video-time"></span>
+        </div>
+      </form>
+      <p id="upload-error" class="error" role="alert" hidden></p>
+      <div id="live-results" hidden>
+        <div class="main-grid">
+          <section class="card camera" aria-labelledby="live-camera-title">
+            <div class="camera-heading">
+              <h2 id="live-camera-title">İşlenen video karesi</h2>
+              <label class="overlay-toggle"><input id="live-toggle" type="checkbox" checked> Kutuları ve bölgeyi göster</label>
+            </div>
+            <div class="video-frame">
+              <img id="live-image" alt="Videonun son analiz edilen karesi">
+              <canvas id="live-overlay" aria-hidden="true"></canvas>
+            </div>
+            <div class="key">
+              <span><i class="key-area"></i> Sayım bölgesi</span>
+              <span><i class="key-in"></i> Sayılan araç</span>
+              <span><i class="key-out"></i> Bölge dışında</span>
+              <span id="live-time" class="video-time"></span>
+            </div>
+          </section>
+          <section class="metrics" aria-label="Son analiz edilen karenin sonuçları">
+            <div class="card stat">
+              <h2>Bölgedeki araç sayısı</h2>
+              <div class="stat-value" id="live-count">–</div>
+              <p><span id="live-raw-count">–</span> araç bu karede · Son 1 sn ortalaması</p>
+            </div>
+            <div class="card stat">
+              <h2>Yoğunluk</h2>
+              <div class="level" id="live-level"><i aria-hidden="true"></i><span>–</span></div>
+              <p>Seviye değişimi için 3 sn kararlılık</p>
+            </div>
+            <div class="card stat recommendation">
+              <h2>Önerilen yeşil süre</h2>
+              <div class="stat-value"><span id="live-green">–</span> <small>sn</small></div>
+            </div>
+          </section>
+        </div>
+        <section class="card history" aria-labelledby="live-history-title">
+          <div class="history-heading">
+            <h2 id="live-history-title">Araç sayısının zamanla değişimi</h2>
+            <div class="key chart-key">
+              <span><i class="key-series"></i> Ortalama</span>
+              <span><i class="key-threshold-low"></i> Düşük eşik · 12</span>
+              <span><i class="key-threshold-high"></i> Yüksek eşik · 25</span>
+            </div>
+          </div>
+          <canvas id="live-chart" class="vehicle-chart" role="img" aria-label="İşlenen karelerdeki ortalama araç sayısı. Eşikler 12 ve 25 araç."></canvas>
+        </section>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

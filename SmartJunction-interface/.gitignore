@@ -1,0 +1,14 @@
+.venv/
+.ultralytics/
+.matplotlib/
+__pycache__/
+/best.pt
+/best-ft.pt
+/ornek_mobese.mp4
+/model_test.jpg
+/panel/data/
+/frontend/node_modules/
+/frontend/.next/
+/frontend/out/
+/frontend/next-env.d.ts
+/frontend/*.tsbuildinfo
